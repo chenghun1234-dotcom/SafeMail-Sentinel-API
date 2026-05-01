@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "safemail-sentinel-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-01-01",
+  "observability": {
+    "enabled": true
+  }
+}

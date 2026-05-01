@@ -1,0 +1,67 @@
+openapi: 3.0.0
+info:
+  title: SafeMail-Sentinel-API
+  description: Real-time AI Email Guard for Data Leak Prevention and Compliance.
+  version: 1.0.0
+servers:
+  - url: https://safemail-sentinel-api.your-subdomain.workers.dev
+    description: Production server
+paths:
+  /api/analyze:
+    post:
+      summary: Analyze email content for risks
+      description: Scans for PII, DLP keywords, tone, and recipient mismatch.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content:
+                  type: string
+                  example: "Hi John, my RRN is 900101-1234567. This is confidential."
+                recipient:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                      example: "Alice"
+                    email:
+                      type: string
+                      example: "alice@example.com"
+      responses:
+        '200':
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  analysis:
+                    type: object
+  /api/mask:
+    post:
+      summary: Mask PII in content
+      description: Replaces sensitive information with masked characters.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content:
+                  type: string
+      responses:
+        '200':
+          description: Masked content
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  maskedContent:
+                    type: string

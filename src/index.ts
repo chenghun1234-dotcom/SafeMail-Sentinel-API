@@ -67,6 +67,10 @@ function checkRecipientMatch(body: string, recipient: { name: string, email: str
 
 // --- API ENDPOINTS ---
 
+app.get('/health', (c) => {
+  return c.json({ status: 'healthy', timestamp: new Date().toISOString() })
+})
+
 app.get('/openapi.yaml', (c) => {
   const spec = `openapi: 3.0.0
 info:
